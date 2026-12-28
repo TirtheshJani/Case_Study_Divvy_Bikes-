@@ -1,134 +1,55 @@
-# 🚴‍♂️ Divvy Bikes Case Study: Navigating Speedy Success
+# Divvy bikes: how Chicago rode in 2023
 
-[![Tableau](https://img.shields.io/badge/Tableau-E97627?style=for-the-badge&logo=Tableau&logoColor=white)](https://public.tableau.com/views/DivvyBikes_17079314381930/DivvyaYearinReview2023)
-[![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
-[![Pandas](https://img.shields.io/badge/Pandas-150458?style=for-the-badge&logo=pandas&logoColor=white)](https://pandas.pydata.org/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](https://opensource.org/licenses/MIT)
+A one-page Tableau dashboard of 4,331,707 Divvy bike-share trips from 2023. It compares how annual members and casual riders use the system, to help decide how to turn more casual riders into members.
 
-> **How does a bike-share navigate speedy success?**  
-> A comprehensive data analysis of Chicago's Divvy bike-sharing system to uncover usage patterns and drive business strategy.
+Status: finished case study, February 2024.
 
----
+Write-up: https://tirtheshjani.com/projects/divvy-bikeshare-case-study
 
-## 📊 Project Overview
+See it: [interactive dashboard on Tableau Public](https://public.tableau.com/views/DivvyBikes_17079314381930/DivvyaYearinReview2023), or the one-page export in this repository, [Divvy a Year in Review 2023.pdf](Divvy%20a%20Year%20in%20Review%202023.pdf).
 
-This project presents a comprehensive analysis of **Divvy Bikes**, Chicago's premier bike-share system operated by Lyft in partnership with the City of Chicago. The analysis transforms raw trip data into actionable insights that inform marketing strategies, fleet management, and urban planning decisions.
+## What it shows
 
-### Business Problem
-Understanding the behavioral differences between **casual riders** and **annual members** is crucial for:
-- Converting casual riders to members
-- Optimizing bike distribution
-- Improving station placement
-- Maximizing revenue
+- Annual members made about 65% of the 4,331,707 trips. (The dashboard's summary says 60%. A recount in December 2026 gives 64.6%.)
+- Members ride for 12 minutes on average, casual riders for 23.
+- Members ride most from Tuesday to Thursday, with peaks at 8 AM and 5 PM. Casual riders ride most on Saturday.
+- August has about four times as many rides as January.
 
----
+The 4,331,707 trips are the ones with every field filled in. Divvy's files hold 5,719,877 for 2023. Nearly all of the rest are electric bikes with no station recorded at one or both ends, so the dashboard under-counts them.
 
-## 🛠️ Tech Stack
+In the PDF, red is members and black is casual riders. The dashboard also covers rides by hour, the balance of supply and demand by hour, and a map of the most popular destination stations.
 
-| Category | Tools |
-|----------|-------|
-| **Data Analysis** | Python, Pandas, NumPy |
-| **Visualization** | Tableau, Matplotlib, Seaborn |
-| **Environment** | Jupyter Notebook |
-| **Documentation** | PDF Reports |
+## Recommendations
 
----
+1. Offer casual riders a membership that shows what frequent riders would save.
+2. Run weekend offers, such as guided routes, when casual riding is highest.
+3. Match bikes and docks to the hours and stations with the most demand.
 
-## 📈 Key Findings
+These are suggestions from the patterns above. None of them has been tried or measured.
 
-### 1. Ride Duration Patterns
-- **Average ride length:** ~11 minutes
-- **Casual riders** take significantly longer rides than members (leisure vs. commuting)
-- Maximum observed ride: ~1,498 minutes (potential outliers/long-term rentals)
+## How it was made
 
-### 2. Weekly Usage Patterns
-| Day | Pattern |
-|-----|---------|
-| **Weekdays** | Higher volume, shorter rides (commuting) |
-| **Weekends** | Lower volume, longer rides (leisure/tourism) |
+The source is Divvy's public trip data: one row per ride, with start and end times, stations and rider type. I checked it for missing and wrong values with Python and pandas, then built the dashboard in Tableau.
 
-### 3. Member vs. Casual Insights
-- **Casual riders:** Longer rides, weekend-focused, tourist/leisure behavior
-- **Members:** Consistent usage, commute-focused, routine patterns
+To recount the figures above from the public files (about 200 MB of downloads):
 
----
-
-## 🎯 Strategic Recommendations
-
-### 1. Conversion Campaigns
-- Target casual riders with membership benefits highlighting cost savings
-- Emphasize convenience for frequent users
-
-### 2. Weekend Promotions
-- Introduce guided tour routes for tourists
-- Weekend-specific pricing to encourage membership
-
-### 3. Fleet Optimization
-- Adjust bike availability for weekday commuting peaks
-- Ensure optimal distribution during weekend leisure hours
-
----
-
-## 📊 Dashboard
-
-Explore the interactive Tableau dashboard:
-
-**[🔗 View Divvy Bikes Dashboard](https://public.tableau.com/views/DivvyBikes_17079314381930/DivvyaYearinReview2023?:language=en-GB&:sid=&:display_count=n&:origin=viz_share_link)**
-
-![Dashboard Preview](https://img.shields.io/badge/Tableau-Dashboard-green?style=for-the-badge&logo=tableau)
-
----
-
-## 🚀 How to Use This Project
-
-### Prerequisites
 ```bash
-pip install pandas numpy matplotlib seaborn jupyter
+pip install pandas
+python recompute.py
 ```
 
-### View the Analysis
-1. Download the PDF report: `Divvy a Year in Review 2023.pdf`
-2. Or explore the Tableau dashboard online
-3. Review the Jupyter notebooks for detailed analysis
+It also prints station share and the effect of rain, using daily weather from O'Hare airport.
 
----
-
-## 📁 Repository Structure
+## What is where
 
 ```
-Case_Study_Divvy_Bikes-
-├── Divvy a Year in Review 2023.pdf    # Complete analysis report
-├── README.md                           # Project documentation
-└── LICENSE                             # MIT License
+Divvy a Year in Review 2023.pdf   the dashboard, one page
+recompute.py                      recounts the figures from the public files
+LICENSE                           MIT
 ```
 
----
+The original notebooks and the Tableau workbook are not in this repository.
 
-## 🔍 Skills Demonstrated
+## Data and licence
 
-- **Data Cleaning & Validation:** Verified data integrity, handled outliers
-- **Exploratory Data Analysis (EDA):** Identified patterns in temporal data
-- **Statistical Analysis:** Compared user segments with statistical rigor
-- **Data Visualization:** Created compelling Tableau dashboards
-- **Business Intelligence:** Translated data into actionable business recommendations
-
----
-
-## 📧 Contact
-
-For questions or collaboration opportunities, feel free to reach out:
-
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/tirthesh-jani)
-[![GitHub](https://img.shields.io/badge/GitHub-100000?style=for-the-badge&logo=github&logoColor=white)](https://github.com/TirtheshJani)
-
----
-
-## 📝 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
----
-
-<p align="center">
-  <i>Data-driven insights for smarter urban mobility 🚲</i>
-</p>
+Trip data comes from Divvy, Chicago's bike-share system, and keeps Divvy's own data terms. Weather is from NOAA's GHCN-Daily records. Map: © Mapbox, © OpenStreetMap. This repository is MIT, see [LICENSE](LICENSE).
