@@ -10,12 +10,14 @@ See it: [interactive dashboard on Tableau Public](https://public.tableau.com/vie
 
 ## What it shows
 
-- Annual members made 60% of the 4,331,707 trips.
-- Most rides are short. The two largest bubbles on the trip-length chart, one for each rider group, are both labelled "0:15 Minutes". They hold 48.97% and 20.23% of trips.
-- Riding peaks in August and is lowest in winter.
-- Saturday has the tallest bar for average daily trips. Of the two rider groups, the larger one rides most from Tuesday to Thursday, and the smaller one rides most on Saturday.
+- Annual members made about 65% of the 4,331,707 trips. (The dashboard's summary says 60%. A recount in December 2026 gives 64.6%.)
+- Members ride for 12 minutes on average, casual riders for 23.
+- Members ride most from Tuesday to Thursday, with peaks at 8 AM and 5 PM. Casual riders ride most on Saturday.
+- August has about four times as many rides as January.
 
-The PDF has no colour key. The larger group (red) is most likely the members, since they made most of the trips. The dashboard also covers rides by hour, the balance of supply and demand by hour, and a map of the most popular destination stations.
+The 4,331,707 trips are the ones with every field filled in. Divvy's files hold 5,719,877 for 2023. Nearly all of the rest are electric bikes with no station recorded at one or both ends, so the dashboard under-counts them.
+
+In the PDF, red is members and black is casual riders. The dashboard also covers rides by hour, the balance of supply and demand by hour, and a map of the most popular destination stations.
 
 ## Recommendations
 
@@ -29,15 +31,25 @@ These are suggestions from the patterns above. None of them has been tried or me
 
 The source is Divvy's public trip data: one row per ride, with start and end times, stations and rider type. I checked it for missing and wrong values with Python and pandas, then built the dashboard in Tableau.
 
+To recount the figures above from the public files (about 200 MB of downloads):
+
+```bash
+pip install pandas
+python recompute.py
+```
+
+It also prints station share and the effect of rain, using daily weather from O'Hare airport.
+
 ## What is where
 
 ```
 Divvy a Year in Review 2023.pdf   the dashboard, one page
+recompute.py                      recounts the figures from the public files
 LICENSE                           MIT
 ```
 
-There is nothing to install. The trip data, the notebooks and the Tableau workbook are not in this repository, so the figures can be read here but not recalculated.
+The original notebooks and the Tableau workbook are not in this repository.
 
 ## Data and licence
 
-Trip data comes from Divvy, Chicago's bike-share system, and keeps Divvy's own data terms. Map: © Mapbox, © OpenStreetMap. This repository is MIT, see [LICENSE](LICENSE).
+Trip data comes from Divvy, Chicago's bike-share system, and keeps Divvy's own data terms. Weather is from NOAA's GHCN-Daily records. Map: © Mapbox, © OpenStreetMap. This repository is MIT, see [LICENSE](LICENSE).
